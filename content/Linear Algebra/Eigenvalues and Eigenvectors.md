@@ -8,4 +8,4 @@ aliases: eigenvalues and eigenvectors
 
 ## Eigenspace
 Eigenspace::The eigenspace is the set of all eigenvectors corresponding to a specific eigenvalue, along with the zero vector.
-<!--SR:!fsrs,2026-11-28T07:42:55.914Z,4,3.66450005,7.00340413,2,4,1,0,2026-11-24T07:42:55.914Z-->
+<!--SR:!fsrs,2026-12-14T08:17:58.723Z,16,16.32841516,5.9873098,2,5,1,0,2026-11-28T08:17:58.723Z-->

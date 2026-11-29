@@ -7,7 +7,7 @@ aliases:
   - conditional probabilistic perspective of learning
 ---
 In the conditional probabilistic perspective of ML, what does a model try to compute?::It computes a conditional probability distribution $Pr(y \,|\, x)$ of possible outputs $y$ given $x$, instead of directly computing a prediction $y$.
-<!--SR:!fsrs,2026-11-28T01:44:57.246Z,8,8.2956,1,2,1,0,0,2026-11-20T01:44:57.246Z-->
+<!--SR:!fsrs,2027-01-06T08:16:09.416Z,39,38.90515015,1,2,2,0,0,2026-11-28T08:16:09.416Z-->
 
 What does the loss function encourage in the conditional probability perspective of ML?::The [[Loss Function|loss]] encourages each training output $y_{i}$ to have a high probability under the distribution $Pr(y_{i}\, | \, x_{i})$, computed from the corresponding $x_{i}$.
 <!--SR:!fsrs,2026-12-08T07:42:37.628Z,14,14.21704924,4.01060897,2,3,0,0,2026-11-24T07:42:37.628Z-->

@@ -7,6 +7,17 @@ aliases:
   - univariate regression
   - least squares
 ---
+How is the least squares loss function derived for univariate regression?
+?
+Under the conditional probability view of ML, we set the model to predict a distribution of outputs.
+
+For univariate regression:
+- We try to predict a univariate normal distribution, which is parameterized by $\mu$  and $\sigma^{2}$.
+- If we define the model to predict the mean $\mu$, aim to minimize the negative log-likelihood of its predictions, do some algebraic simplification, and then remove all the unrelated terms, we arrive at the least squares loss function.
+- Thus, least squares is equivalent maximum likelihood loss for the normal distribution when only predicting the mean.
+<!--SR:!fsrs,2026-11-29T02:27:48.393Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T02:17:48.393Z-->
++++
+
 The goal of univariate regression is to predict a single scalar output $y \in \mathbb{R}$ from $\mathbf{x}$ using a model $f[\mathbf{x}, \mathbf{\phi}]$ with parameters $\mathbf{\phi}$. To use the [[Loss Function Recipe|loss function recipe]] with a [[Maximum Likelihood Criterion|maximum likelihood]] approach, we try to predict a univariate normal distribution ([[Gaussian Distribution|Gaussian]]), which is defined over $y \in \mathbb{R}$.
 
 ![[Univariate Regression-20250620220136165.png]]

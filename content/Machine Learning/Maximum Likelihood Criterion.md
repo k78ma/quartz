@@ -20,7 +20,7 @@ $$
 \end{align}
 $$
 The combined probability term is the [[Likelihood Function|likelihood]] of the parameters. Thus, the above is known as the **maximum likelihood criterion**.
-<!--SR:!fsrs,2026-11-28T01:51:48.239Z,8,8.2956,1,2,1,0,0,2026-11-20T01:51:48.239Z-->
+<!--SR:!fsrs,2027-01-06T08:15:07.799Z,39,38.90515015,1,2,2,0,0,2026-11-28T08:15:07.799Z-->
 +++
 
 A more practical version of the maximum likelihood criterion is the [[Log-Likelihood Criterion]].
