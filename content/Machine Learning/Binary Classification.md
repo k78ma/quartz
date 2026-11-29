@@ -12,6 +12,17 @@ Examples of binary classification:
 - Predicting whether a restaurant review is positive ($y=1$) or negative ($y=0$) from text data $\mathbf{x}$
 - Predicting whether a tumor is present ($y=1$) or absent ($y=0$)
 
+How is the binary cross-entropy loss function derived for binary classification?
+?
+Under the conditional probability view of ML, we set the model to predict a distribution of outputs.
+
+For binary classification:
+- We try to predict a univariate normal distribution, which is parameterized by $\mu$  and $\sigma^{2}$.
+- If we define the model to predict the mean $\mu$, aim to minimize the negative log-likelihood of its predictions, do some algebraic simplification, and then remove all the unrelated terms, we arrive at the least squares loss function.
+- Thus, least squares is equivalent maximum likelihood loss for the normal distribution when only predicting the mean.
+<!--SR:!fsrs,2026-11-29T02:27:48.393Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T02:17:48.393Z-->
++++
+
 We can follow the [[Loss Function Recipe|loss function recipe]] to construct the loss function. First, we choose a probability distribution over the output space $y\in \{ 0,1 \}$. A suitable choice is the [[Bernoulli Distribution]], which is defined on the domain $\{ 0,1 \}$. This has a single parameter $\lambda \in [0,1]$ that represents the probability that $y=1$:
 $$
 Pr(y|\lambda)= \begin{cases}
