@@ -12,9 +12,11 @@ Heteroscedastic
 Model variance varies as a function of the input data. (Homoscedastic would be constant variance).
 
 ![[Heteroscedastic Regression-1795919160044.webp|526x490]]
+<!--SR:!fsrs,2026-12-01T09:51:02.361Z,2,2.3065,2.11121424,2,2,0,0,2026-11-29T09:51:02.361Z-->
 +++
 
-How do we build a model for heteroscedastic regression?:::We train a network that computes both the mean and the variance. To ensure that the computed variance is positive, we square it.
+How do we build a model for heteroscedastic regression?::We train a network that computes both the mean and the variance. To ensure that the computed variance is positive, we square it.
+<!--SR:!fsrs,2026-12-01T09:50:54.504Z,2,2.3065,2.11121424,2,2,0,0,2026-11-29T09:50:54.504Z-->
 
 In simple [[Univariate Regression#Estimating variance|univariate regression]], we usually assume that the variance of the data is constant everywhere. However, this might be unrealistic. When the uncertainty of the model varies as a function of the input data, this is called **heteroscedastic**.
 

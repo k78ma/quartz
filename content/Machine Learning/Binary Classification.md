@@ -17,11 +17,23 @@ How is the binary cross-entropy loss function derived for binary classification?
 Under the conditional probability view of ML, we set the model to predict a distribution of outputs.
 
 For binary classification:
-- We try to predict a univariate normal distribution, which is parameterized by $\mu$  and $\sigma^{2}$.
-- If we define the model to predict the mean $\mu$, aim to minimize the negative log-likelihood of its predictions, do some algebraic simplification, and then remove all the unrelated terms, we arrive at the least squares loss function.
-- Thus, least squares is equivalent maximum likelihood loss for the normal distribution when only predicting the mean.
-<!--SR:!fsrs,2026-11-29T02:27:48.393Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T02:17:48.393Z-->
+- We try to predict a Bernoulli distribution, which is parameterized by $\lambda$.
+$$
+Pr(y|\lambda)= \begin{cases}
+1-\lambda, & y=0 \\
+\lambda, & y=1
+\end{cases} \quad \longrightarrow \quad Pr(y|\lambda)=(1-\lambda)^{1-y} \cdot \lambda^{y}
+$$
+- Thus we define the model to predict the $\lambda$, using the sigmoid function to constraint the network output between 0 and 1. The likelihood then becomes $Pr(y|\mathbf{x})=(1-\text{sig}[f[\mathbf{x}, \phi]])^{1-y} \cdot \text{sig}[f[\mathbf{x}, \phi]]^{y}$.
+- Binary cross entropy loss is then just the negative log-likelihood of the above.
+<!--SR:!fsrs,2026-11-29T09:51:34.831Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:41:34.831Z-->
 +++
+
+What kind of distribution do we try to predict for binary classification?::Bernoulli distribution.
+<!--SR:!fsrs,2026-11-29T10:01:06.102Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:51:06.102Z-->
+
+Why do we use the sigmoid for the final output in binary classification?::The sigmoid maps the output to $[0,1]$, so that it can appropriately represent a probability for the Bernoulli distribution.
+<!--SR:!fsrs,2026-11-29T10:01:11.515Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:51:11.515Z-->
 
 We can follow the [[Loss Function Recipe|loss function recipe]] to construct the loss function. First, we choose a probability distribution over the output space $y\in \{ 0,1 \}$. A suitable choice is the [[Bernoulli Distribution]], which is defined on the domain $\{ 0,1 \}$. This has a single parameter $\lambda \in [0,1]$ that represents the probability that $y=1$:
 $$
