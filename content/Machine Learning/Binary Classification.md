@@ -26,14 +26,14 @@ Pr(y|\lambda)= \begin{cases}
 $$
 - Thus we define the model to predict the $\lambda$, using the sigmoid function to constraint the network output between 0 and 1. The likelihood then becomes $Pr(y|\mathbf{x})=(1-\text{sig}[f[\mathbf{x}, \phi]])^{1-y} \cdot \text{sig}[f[\mathbf{x}, \phi]]^{y}$.
 - Binary cross entropy loss is then just the negative log-likelihood of the above.
-<!--SR:!fsrs,2026-11-29T09:51:34.831Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:41:34.831Z-->
+<!--SR:!fsrs,2026-12-12T05:56:10.412Z,11,10.96433194,2.11121424,2,2,0,0,2026-12-01T05:56:10.412Z-->
 +++
 
 What kind of distribution do we try to predict for binary classification?::Bernoulli distribution.
-<!--SR:!fsrs,2026-11-29T10:01:06.102Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:51:06.102Z-->
+<!--SR:!fsrs,2026-12-20T05:56:22.838Z,19,18.52175344,1,2,2,0,0,2026-12-01T05:56:22.838Z-->
 
 Why do we use the sigmoid for the final output in binary classification?::The sigmoid maps the output to $[0,1]$, so that it can appropriately represent a probability for the Bernoulli distribution.
-<!--SR:!fsrs,2026-11-29T10:01:11.515Z,0,2.3065,2.11810397,1,1,0,1,2026-11-29T09:51:11.515Z-->
+<!--SR:!fsrs,2026-12-12T05:56:19.270Z,11,10.96433194,2.11121424,2,2,0,0,2026-12-01T05:56:19.270Z-->
 
 We can follow the [[Loss Function Recipe|loss function recipe]] to construct the loss function. First, we choose a probability distribution over the output space $y\in \{ 0,1 \}$. A suitable choice is the [[Bernoulli Distribution]], which is defined on the domain $\{ 0,1 \}$. This has a single parameter $\lambda \in [0,1]$ that represents the probability that $y=1$:
 $$
