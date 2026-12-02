@@ -44,7 +44,7 @@ Weighted sum of the incoming values plus a bias to a given layer, before the act
 - Value of $h_{\bullet}$ before activation a function
 
 ![[Neural Network Terminology-1794990234407.webp|528]]
-<!--SR:!fsrs,2026-12-01T08:48:55.960Z,12,11.6874828,1,2,2,0,0,2026-11-19T08:48:55.960Z-->
+<!--SR:!fsrs,2027-03-02T23:23:55.596Z,91,91.47185982,1,2,3,0,0,2026-12-01T23:23:55.596Z-->
 +++
 
 Activation
@@ -53,7 +53,7 @@ The value of a hidden unit after activation function is applied.
 - $h_{1}$ would be the name of the unit whereas its activation is its actual current value.
 
 ![[Neural Network Terminology-1794990234407.webp|528]]
-<!--SR:!fsrs,2026-12-01T08:51:29.406Z,12,11.6874828,1,2,2,0,0,2026-11-19T08:51:29.406Z-->
+<!--SR:!fsrs,2027-01-24T23:19:39.035Z,54,54.28686185,1,2,3,0,0,2026-12-01T23:19:39.035Z-->
 +++
 
 Fully-connected
@@ -71,4 +71,4 @@ Network depth::Number of hidden layers.
 <!--SR:!fsrs,2027-02-01T09:13:22.494Z,66,65.62422648,1,2,2,0,0,2026-11-27T09:13:22.494Z-->
 
 Why do we generally prefer deep networks over shallow ones?::Depth efficiency – some functions can be approximated much more efficiently with deep networks. It would require exponentially more hidden units for a shallow network to achieve an equivalent approximation to that of a deep network.
-<!--SR:!fsrs,2026-12-02T01:44:10.810Z,12,11.6874828,1,2,2,0,0,2026-11-20T01:44:10.810Z-->
+<!--SR:!fsrs,2027-03-03T08:29:09.999Z,91,91.47185982,1,2,3,0,0,2026-12-02T08:29:09.999Z-->

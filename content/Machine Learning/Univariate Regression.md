@@ -15,7 +15,7 @@ For univariate regression:
 - We try to predict a univariate normal distribution, which is parameterized by $\mu$  and $\sigma^{2}$.
 - If we define the model to predict the mean $\mu$, aim to minimize the negative log-likelihood of its predictions, do some algebraic simplification, and then remove all the unrelated terms, we arrive at the least squares loss function.
 - Thus, least squares is equivalent maximum likelihood loss for the normal distribution when only predicting the mean.
-<!--SR:!fsrs,2026-12-01T09:38:15.671Z,2,2.3065,2.11121424,2,2,0,0,2026-11-29T09:38:15.671Z-->
+<!--SR:!fsrs,2026-12-12T23:23:50.846Z,11,10.97104786,2.1043314,2,3,0,0,2026-12-01T23:23:50.846Z-->
 +++
 
 The goal of univariate regression is to predict a single scalar output $y \in \mathbb{R}$ from $\mathbf{x}$ using a model $f[\mathbf{x}, \mathbf{\phi}]$ with parameters $\mathbf{\phi}$. To use the [[Loss Function Recipe|loss function recipe]] with a [[Maximum Likelihood Criterion|maximum likelihood]] approach, we try to predict a univariate normal distribution ([[Gaussian Distribution|Gaussian]]), which is defined over $y \in \mathbb{R}$.

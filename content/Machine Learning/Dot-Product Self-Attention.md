@@ -43,6 +43,13 @@ The attention weights $a[x_{m}, x_{n}]$ combine the values from different inputs
 
 The number of attention weights has a quadratic dependence on the sequence length $N$, but is independent of the length $D$ of each input.
 
+In self-attention, we produce embeddings that have shape $N\times D$. What is $N$ and what is $D$?
+?
+- $N$ is sequence length (number of tokens)
+- $D$ is the embedding/feature dimension
+<!--SR:!fsrs,2026-12-09T08:28:53.874Z,7,7.31530068,2.11121424,2,2,0,0,2026-12-02T08:28:53.874Z-->
++++
+
 How does the number of attention weights depend on the sequence length $N$?::Quadratically. Each of the $N$ query vectors attends to all $N$ key vectors, producing an $N \times N$ attention matrix.
 <!--SR:!fsrs,2027-06-18T23:57:54.505Z,253,252.75166378,2.09058635,2,5,0,0,2026-10-08T23:57:54.505Z-->
 
