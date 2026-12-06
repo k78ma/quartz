@@ -19,9 +19,30 @@ P(t=k)=\lambda_k.
 $$
 - Constraints: Each $\lambda_k$ is in the range $[0,1]$ and they sum to $1$.
 
-![[Multi-class Classification-1785273240727.webp]]
+What kind of distribution do we predict in a multi-class classification problem?
+?
+Categorical distribution — each class has an associated probability, which sum to one.
 
-Then, we use a network $f[\mathbf{x},\phi]$ with $K$ outputs to compute these $K$ parameters from input $\mathbf{x}$. Unfortunately, the network outputs do not necessarily obey the aforementioned constraints; thus, we pass them through a function that ensures these constraints are respected. This is usually a [[Softmax|softmax]] function.
+![[Multi-class Classification-1796375521798.webp]]
++++
+
+How is the multi-class cross-entropy loss function derived for multi-class classification?
+?
+Under the conditional probability view of ML, we set the model to predict a distribution of outputs.
+
+For multi-class classification:
+- We try to predict a categorical distribution, which is parameterized by probabilities $\lambda_{1}, \dots, \lambda_{K}$ for each class:
+$$
+Pr(y=k) = \lambda_{k}
+$$
+- Thus, we define the model to predict these $K$ outputs.
+- We use the softmax function to so that each $\lambda_{k}$ is in range $[0,1]$ and they sum to one.
+- The likelihood then becomes the $k$-th term of the softmaxed output vector, $Pr(y=k|\mathbf{x})=\text{softmax}_{k}\big[f[x,\phi]\big]$.
+- The multi-class cross entropy loss is then just the negative log-likelihood of the above.
+<!--SR:!fsrs,2026-12-06T09:03:31.674Z,2,2.3065,2.11121424,2,2,0,0,2026-12-04T09:03:31.674Z-->
++++
+
+We use a network $f[\mathbf{x},\phi]$ with $K$ outputs to compute these $K$ probability parameters from input $\mathbf{x}$. Unfortunately, the network outputs do not necessarily obey the aforementioned constraints; thus, we pass them through a function that ensures these constraints are respected. This is usually a [[Softmax|softmax]] function.
 
 The softmax takes an arbitrary vector of length $K$ and returns a vector of the same length but where the elements are now in the range $[0,1]$ and sum to $1$. The $k$-th output of the softmax function is
 $$
@@ -50,42 +71,26 @@ L[\phi]
 \log\!\Big[
 \text{softmax}_{t_i}\big[f[\mathbf{x}_i,\phi]\big]
 \Big] \\[2ex]
+&= -\sum_{i=1}^{I}\log\left[ \frac{\exp[f_{t_{i}}[\mathbf{x}_{i}, \phi]]}{\sum_{k'=1}^{K}\exp(f_{k'}[\mathbf{x}_{i}, \phi])} \right] \\[2ex]
 &=
 -\sum_{i=1}^{I}
 \left(
-f_{t_i}[\mathbf{x}_i,\phi]
--
-\log\!\left[
+f_{t_i}[\mathbf{x}_{i,\phi]}-\log\!\left[
 \sum_{k'=1}^{K}
 \exp\!\big(f_{k'}[\mathbf{x}_i,\phi]\big)
 \right]
-\right).
+\right)
 \end{aligned}
 $$
-
 where $f_{t_i}[\mathbf{x}_i,\phi]$ and $f_{k'}[\mathbf{x}_i,\phi]$ denote the $t_i$-th and $k'$-th outputs of the network, respectively. This is called *multiclass cross-entropy loss*.
+
 
 
 ![[Multi-class Classification-1785273313741.webp]]
 
-
-> [!note] Simplified form
-> Let $\mathbf{t}^{(i)}$ be a one-hot encoding of the ground-truth class $t_i$, so that $t_{t_i}^{(i)}=1$ and every other element is zero. Then the loss can be written more compactly as
-> $$
-> L[\phi]
-> =
-> -\sum_{i=1}^{I}\sum_{k=1}^{K}
-> t_k^{(i)}\log y_k^{(i)},
-> $$
-> where
-> $$
-> y_k^{(i)}
-> =
-> \text{softmax}_k\!\Big[f[\mathbf{x}_i,\phi]\Big].
-> $$
-> Because the target vector is one-hot, only the correct class contributes to the loss. For the correct class, we take the negative log of its predicted probability. Every other class has a target value of zero, so its contribution to the sum is zero.
-
-The transformed model output represents a categorical distribution over the possible classes $t\in\{1,2,\dots,K\}$. For a point estimate, we predict the most probable class:
+In multi-class classification, the transformed model output represents a categorical distribution over the possible classes $t\in\{1,2,\dots,K\}$. How do we do inference/get a point estimate?
+?
+We predict the most probable class:
 $$
 \hat{t}
 =
@@ -95,11 +100,33 @@ P(t=k\mid\mathbf{x},\hat{\phi})
 \underset{k}{\operatorname{argmax}}\;
 y_k.
 $$
+<!--SR:!fsrs,2026-12-04T09:13:50.465Z,0,2.3065,2.11810397,1,1,0,1,2026-12-04T09:03:50.465Z-->
++++
+
+The original negative log-likelihood loss is:
+$$
+L[\phi] = -\sum_{i=1}^{I}\log y_{t_{i}}^{(i)}
+$$
+Let $\mathbf{t}^{(i)}$ be a one-hot encoding of the ground-truth class $t_i$, so that $t_{t_i}^{(i)}=1$ and every other element is zero. Then the loss can be written more explicitly in **cross-entropy form** as:
+$$
+L[\phi]
+=
+-\sum_{i=1}^{I}\sum_{k=1}^{K}
+t_k^{(i)}\log y_k^{(i)},
+$$
+- Can think of this as a similarity measure between true distribution and predicted distribution, like a [[Kullback-Leibler Divergence|KL divergence]].
+
+where
+$$
+y_k^{(i)}
+=
+\text{softmax}_k\!\Big[f[\mathbf{x}_i,\phi]\Big].
+$$
+Because the target vector is one-hot, only the correct class contributes to the loss. For the correct class, we take the negative log of its predicted probability. Every other class has a target value of zero, so its contribution to the sum is zero.
 
 
 Multiclass cross-entropy
 ?
-Negative log of softmax simplifies to:
 $$
 L[\phi] =-\sum_{i=1}^{I}\sum_{k=1}^{K} t_k^{(i)}\log y_k^{(i)},
 $$

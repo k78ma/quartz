@@ -24,7 +24,9 @@ Pr(y|\lambda)= \begin{cases}
 \lambda, & y=1
 \end{cases} \quad \longrightarrow \quad Pr(y|\lambda)=(1-\lambda)^{1-y} \cdot \lambda^{y}
 $$
-- Thus we define the model to predict the $\lambda$, using the sigmoid function to constraint the network output between 0 and 1. The likelihood then becomes $Pr(y|\mathbf{x})=(1-\text{sig}[f[\mathbf{x}, \phi]])^{1-y} \cdot \text{sig}[f[\mathbf{x}, \phi]]^{y}$.
+- Thus we define the model to predict $\lambda$
+- We the sigmoid function to constraint the network output between 0 and 1. 
+- The likelihood then becomes $Pr(y|\mathbf{x})=(1-\text{sig}[f[\mathbf{x}, \phi]])^{1-y} \cdot \text{sig}[f[\mathbf{x}, \phi]]^{y}$.
 - Binary cross entropy loss is then just the negative log-likelihood of the above.
 <!--SR:!fsrs,2026-12-12T05:56:10.412Z,11,10.96433194,2.11121424,2,2,0,0,2026-12-01T05:56:10.412Z-->
 +++

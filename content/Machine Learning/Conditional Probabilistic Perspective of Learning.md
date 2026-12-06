@@ -45,7 +45,7 @@ $$
 \hat{y}=\underset{y}{\operatorname{argmax}}\Big[Pr(y|f(x,\hat{\phi}))\Big]
 $$
 It's usually possible to find an expression for this in terms of the distribution parameters $\theta$ predicted by the model. For example, in the univariate normal distribution, the maximum occurs at the mean $\mu$.
-<!--SR:!fsrs,2026-12-03T02:50:36.469Z,12,11.6874828,1,2,2,0,0,2026-11-21T02:50:36.469Z-->
+<!--SR:!fsrs,2027-01-30T08:49:06.394Z,57,56.75502863,1,2,3,0,0,2026-12-04T08:49:06.394Z-->
 +++
 
 ## Multiple Outputs
