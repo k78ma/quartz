@@ -17,7 +17,7 @@ What are the operations in a basic ResNet residual block?
 (BatchNorm, ReLU, Conv) twice, then add back input with skip connection.
 
 ![[ResNet-1782402706200.webp]]
-<!--SR:!fsrs,2026-12-04T09:12:22.597Z,7,7.47530719,8.79923245,2,9,1,0,2026-11-27T09:12:22.597Z-->
+<!--SR:!fsrs,2026-12-22T00:25:55.797Z,15,15.22497835,8.78566159,2,10,1,0,2026-12-07T00:25:55.797Z-->
 +++
 
 ## Bottleneck residual blocks

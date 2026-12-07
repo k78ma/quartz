@@ -24,6 +24,7 @@ What kind of distribution do we predict in a multi-class classification problem?
 Categorical distribution — each class has an associated probability, which sum to one.
 
 ![[Multi-class Classification-1796375521798.webp]]
+<!--SR:!fsrs,2026-12-09T00:42:37.757Z,2,2.3065,2.11121424,2,2,0,0,2026-12-07T00:42:37.757Z-->
 +++
 
 How is the multi-class cross-entropy loss function derived for multi-class classification?
@@ -31,15 +32,15 @@ How is the multi-class cross-entropy loss function derived for multi-class class
 Under the conditional probability view of ML, we set the model to predict a distribution of outputs.
 
 For multi-class classification:
-- We try to predict a categorical distribution, which is parameterized by probabilities $\lambda_{1}, \dots, \lambda_{K}$ for each class:
+- We try to predict a **categorical distribution**, which is parameterized by probabilities $\lambda_{1}, \dots, \lambda_{K}$ for each class:
 $$
 Pr(y=k) = \lambda_{k}
 $$
 - Thus, we define the model to predict these $K$ outputs.
-- We use the softmax function to so that each $\lambda_{k}$ is in range $[0,1]$ and they sum to one.
-- The likelihood then becomes the $k$-th term of the softmaxed output vector, $Pr(y=k|\mathbf{x})=\text{softmax}_{k}\big[f[x,\phi]\big]$.
+- We use the **softmax function** to so that each $\lambda_{k}$ is in range $[0,1]$ and they sum to one.
+- Then, the likelihood that input $\mathbf{x}$ has label $y=k$ is the $k$-th term of the softmaxed output vector, $Pr(y=k|\mathbf{x})=\text{softmax}_{k}\big[f[x,\phi]\big]$.
 - The multi-class cross entropy loss is then just the negative log-likelihood of the above.
-<!--SR:!fsrs,2026-12-06T09:03:31.674Z,2,2.3065,2.11121424,2,2,0,0,2026-12-04T09:03:31.674Z-->
+<!--SR:!fsrs,2026-12-21T00:32:27.403Z,14,13.8358397,2.1043314,2,3,0,0,2026-12-07T00:32:27.403Z-->
 +++
 
 We use a network $f[\mathbf{x},\phi]$ with $K$ outputs to compute these $K$ probability parameters from input $\mathbf{x}$. Unfortunately, the network outputs do not necessarily obey the aforementioned constraints; thus, we pass them through a function that ensures these constraints are respected. This is usually a [[Softmax|softmax]] function.
@@ -92,7 +93,7 @@ In multi-class classification, the transformed model output represents a categor
 ?
 We predict the most probable class:
 $$
-\hat{t}
+\hat{y}
 =
 \underset{k}{\operatorname{argmax}}\;
 P(t=k\mid\mathbf{x},\hat{\phi})
@@ -100,7 +101,7 @@ P(t=k\mid\mathbf{x},\hat{\phi})
 \underset{k}{\operatorname{argmax}}\;
 y_k.
 $$
-<!--SR:!fsrs,2026-12-04T09:13:50.465Z,0,2.3065,2.11810397,1,1,0,1,2026-12-04T09:03:50.465Z-->
+<!--SR:!fsrs,2026-12-21T00:25:17.047Z,14,13.82690327,2.11121424,2,2,0,0,2026-12-07T00:25:17.047Z-->
 +++
 
 The original negative log-likelihood loss is:

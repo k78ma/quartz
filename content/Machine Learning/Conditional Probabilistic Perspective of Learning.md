@@ -51,7 +51,17 @@ It's usually possible to find an expression for this in terms of the distributio
 ## Multiple Outputs
 Often, we wish to make more than one prediction with the same model, so the target output $\mathbf{y}$ is a vector. For example, we might want to predict a molecule's melting and boiling point (multivariate regression), or the obstacle class at every point in an image (multivariate classification). While it's possible to define multivariate probability distributions and use a neural network to model their parameters as a function of the input, it's more usual to treat each prediction as independent.
 
-**Independence** implies that we treat the probability $Pr(\mathbf{y}|\mathbf{f}[\mathbf{x}, \phi])$ as a product of variate terms for each element $y_{d} \in  \mathbf{y}$:
+For networks with multiple outputs, what can we do instead of using multivariate probability distributions?
+?
+Treat each prediction as independent, such that the probability becomes a product of univariate terms:
+$$
+Pr(\mathbf{y}\, | \,\mathbf{f}[\mathbf{x}, \phi]) = \prod_{d} Pr(y_{d}\, | \,\mathbf{f}_{d}[\mathbf{x}, \phi])
+$$
+<!--SR:!fsrs,2026-12-07T01:16:16.390Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T01:06:16.390Z-->
++++
+<!--SR:!fsrs,2026-12-07T00:52:45.814Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T00:42:45.814Z-->
+
+**Independence** implies that we treat the probability $Pr(\mathbf{y}|\mathbf{f}[\mathbf{x}, \phi])$ as a product of univariate terms for each element $y_{d} \in  \mathbf{y}$:
 $$
 Pr(\mathbf{y}\, | \,\mathbf{f}[\mathbf{x}, \phi]) = \prod_{d} Pr(y_{d}\, | \,\mathbf{f}_{d}[\mathbf{x}, \phi])
 $$
@@ -68,4 +78,5 @@ where $y_{id}$ is the $d$-th output from the $i$-th training example.
 To make two or more prediction types simultaneously, we similarly assume the errors in each are independent. 
 - Example: To predict wind direction and strength, we might choose the von Mises distribution (defined on circular domains) for the direction, and the exponential distribution (defined on positive real numbers) for the strength.
 
-The independence assumption implies that the joint likelihood of the two predictions if the product of individual likelihoods. These terms will become additive when we compute the negative log-likelihood.
+For multi-output neural networks, the independence assumption implies that the joint likelihood of the predictions is the {=product=} of individual likelihoods. These terms will become {=additive=} when we compute the negative log-likelihood.
+<!--SR:!fsrs,2026-12-09T01:05:15.401Z,2,2.3065,2.11121424,2,2,0,0,2026-12-07T01:05:15.401Z!fsrs,2026-12-09T01:03:02.581Z,2,2.3065,2.11121424,2,2,0,0,2026-12-07T01:03:02.581Z-->
