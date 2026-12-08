@@ -13,7 +13,7 @@ How is cross-entropy derived?
 Minimizing the KL divergence between the empirical distribution $q(y)$ of the observed data $y$ and a model distribution $Pr(y|\theta)$.
 
 ![[Cross-Entropy Loss-20250629220258172.png]]
-<!--SR:!fsrs,2026-12-07T01:16:11.225Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T01:06:11.225Z-->
+<!--SR:!fsrs,2026-12-15T06:51:28.181Z,7,7.31530068,2.11121424,2,2,0,0,2026-12-08T06:51:28.181Z-->
 +++
 
 The distance between two probability distributions $q(z)$ and $p(z)$ can be evaluated using the [[Kullback-Leibler Divergence]]:
@@ -56,5 +56,5 @@ Cross-entropy and negative log-likelihood are {=equivalent=}.
 +++
 
 Cross-entropy minimizes the distance between the {=model distribution and the empirical data distribution=}. Negative log-likelihood maximizes the {=data likelihood=}.
-<!--SR:!fsrs,2026-12-07T01:15:54.234Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T01:05:54.234Z!fsrs,2026-12-07T01:15:35.520Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T01:05:35.520Z-->
+<!--SR:!fsrs,2026-12-15T06:51:40.336Z,7,7.31530068,2.11121424,2,2,0,0,2026-12-08T06:51:40.336Z!fsrs,2026-12-15T06:50:56.908Z,7,7.31530068,2.11121424,2,2,0,0,2026-12-08T06:50:56.908Z-->
 +++

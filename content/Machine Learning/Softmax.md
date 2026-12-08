@@ -15,7 +15,7 @@ $$
 \exp(z_{n}) / \sum_{i} \exp(z_{i})
 \end{bmatrix}
 $$
-<!--SR:!fsrs,2026-12-07T04:57:37.963Z,46,46.47643997,1,2,2,0,0,2026-10-22T04:57:37.963Z-->
+<!--SR:!fsrs,2027-04-14T06:52:00.919Z,127,126.55322625,4.01060897,2,3,0,0,2026-12-08T06:52:00.919Z-->
 +++
 
 What can we interpret the output of softmax as?::Softmax takes a whole vector $Z \in \mathbb{R}^{n}$ and generates as output a vector $A \in [0, 1]$  with the property that $\sum_{i=1}^{n}A_{i}=1$, which means we can interpret it as a ==probability distribution== over $n$ items.

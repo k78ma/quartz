@@ -57,7 +57,7 @@ Treat each prediction as independent, such that the probability becomes a produc
 $$
 Pr(\mathbf{y}\, | \,\mathbf{f}[\mathbf{x}, \phi]) = \prod_{d} Pr(y_{d}\, | \,\mathbf{f}_{d}[\mathbf{x}, \phi])
 $$
-<!--SR:!fsrs,2026-12-07T01:16:16.390Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T01:06:16.390Z-->
+<!--SR:!fsrs,2026-12-20T06:51:12.020Z,12,11.6874828,1,2,2,0,0,2026-12-08T06:51:12.020Z-->
 +++
 <!--SR:!fsrs,2026-12-07T00:52:45.814Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T00:42:45.814Z-->
 

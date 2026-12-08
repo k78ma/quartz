@@ -27,6 +27,14 @@ $$
 $$
 The learning rate parameter $\alpha$ is a positive scalar determining the magnitude of the update.
 
+Gradient descent update rule: $\phi \leftarrow \,\,?$
+?
+$$
+\phi \longleftarrow \phi - \alpha \cdot  \frac{ \partial L }{ \partial \phi }
+$$
+<!--SR:!fsrs,2026-12-12T07:07:54.860Z,4,3.94605407,1,2,2,0,0,2026-12-08T07:07:54.860Z-->
++++
+
 The first step computes the gradient of the loss function at the loss function. This determines the *uphill* direction of the loss function. The second step moves a small distance *downhill* (note the negative sign). The parameter $\alpha$ may be fixed (in which case it is called a *learning rate*), or we perform a [[Line Search|line search]] where we try several values of $\alpha$ to find the one that most decreases the loss.
 
 At the minimum of the loss function, the surface must be flat (or we could improve by going further downhill). Hence, the gradient will be zero, and the parameters will stop change. In practice, we monitor the gradient magnitude and terminate the algorithm when it becomes too small.
