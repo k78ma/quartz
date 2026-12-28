@@ -54,6 +54,7 @@ Some of these notes are also included in [[Machine Learning]].
 ## Gradients and Initialization
 - [[Backpropagation Intuition]]
 - [[Backpropagation Algorithm]]
+- [[Automatic Differentiation]]
 - [[Backpropagation Scalar Example]]
 - [[Backpropagation 3-Layer Example]]
 - [[Parameter Initialization]]

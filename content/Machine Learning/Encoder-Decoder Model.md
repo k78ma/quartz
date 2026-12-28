@@ -25,7 +25,7 @@ What is cross-attention used for?::Used in encoder-decoder architectures to allo
 <!--SR:!fsrs,2027-01-25T00:03:51.723Z,142,142.16696858,2.95933514,2,5,0,0,2026-09-05T00:03:51.723Z-->
 
 In cross-attention, the queries are computed from {=decoder=} embeddings.
-<!--SR:!fsrs,2026-12-20T07:25:02.072Z,27,26.70418346,4.01060897,2,2,0,0,2026-11-23T07:25:02.072Z-->
+<!--SR:!fsrs,2027-05-06T23:50:44.116Z,137,136.52358181,1.99446196,2,3,0,0,2026-12-20T23:50:44.116Z-->
 +++
 
 In cross-attention, keys and values are from {=encoder=} embeddings.

@@ -19,7 +19,7 @@ One approach that would stabilize the forward and backward passes would be to us
 
 
 Residual networks have what kind of exploding/vanishing gradient problem?::Exponential increase in activations during forward pass and corresponding problems with exploding gradients. No problem with vanishing.
-<!--SR:!fsrs,2026-12-10T04:30:08.170Z,125,124.69358716,2.09745544,2,4,0,0,2026-08-07T04:30:08.170Z-->
+<!--SR:!fsrs,2028-02-03T06:17:58.872Z,409,409.30908107,2.09058635,2,5,0,0,2026-12-21T06:17:58.872Z-->
 
 How do we deal with exploding activations or gradients in residual networks?::BatchNorm to keep the activations/gradients well-scaled
 <!--SR:!fsrs,2027-07-17T01:37:43.922Z,274,273.68369197,2.09058635,2,5,0,0,2026-10-16T01:37:43.922Z-->

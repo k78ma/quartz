@@ -2,7 +2,7 @@ import { unified } from "unified"
 import remarkParse from "remark-parse"
 import remarkFrontmatter from "remark-frontmatter"
 import remarkMath from "remark-math"
-import type { Paragraph, Root } from "mdast"
+import type { Nodes, Paragraph, Root } from "mdast"
 
 export interface Flashcard {
   readonly from: number
@@ -29,6 +29,30 @@ export function parseFlashcards(source: string, path = ""): Flashcard[] {
   const paragraphs = new Map<number, Paragraph>()
   const headings = new Set<number>()
   const schedules = new Set<number>()
+  const markers = new Map<number, string>()
+
+  function collectMarkers(node: Nodes): void {
+    if (node.type === "text" && node.position) {
+      const { start, end } = node.position
+      for (let line = start.line - 1; line < end.line; line++) {
+        const value = /^ {0,3}(\?{1,2}|\+{3})[ \t]*\r?$/.exec(lines[line])?.[1]
+        if (!value) continue
+        const from = offsets[line] + lines[line].indexOf(value)
+        if (start.offset! <= from && end.offset! >= from + value.length) markers.set(line, value)
+      }
+    } else if (
+      node.type === "root" ||
+      node.type === "paragraph" ||
+      node.type === "list" ||
+      node.type === "listItem" ||
+      node.type === "blockquote"
+    ) {
+      // An unindented marker after a list/quote can be parsed as a lazy continuation of its
+      // last paragraph. It still ends the card. Don't descend into links, code, math, or HTML.
+      node.children.forEach(collectMarkers)
+    }
+  }
+  collectMarkers(tree)
   for (const node of tree.children) {
     if (!node.position) continue
     const start = node.position.start.line - 1
@@ -63,7 +87,7 @@ export function parseFlashcards(source: string, path = ""): Flashcard[] {
     )
   }
   function marker(line: number, value: string): boolean {
-    return lines[line]?.trim() === value && isText(line, lines[line].indexOf(value), value.length)
+    return markers.get(line) === value
   }
   function consumeEnd(line: number): number {
     let end = line

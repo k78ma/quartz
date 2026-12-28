@@ -101,6 +101,10 @@
   outline: 2px solid var(--fc-accent);
   outline-offset: 2px;
 }
+.fc-callout.fc-cloze {
+  /* Native callouts set a separate weight on their inner title text. */
+  --callout-title-weight: var(--font-normal, 400);
+}
 .fc-callout.fc-cloze .fc-title {
   cursor: default;
   font-weight: var(--font-normal, 400);

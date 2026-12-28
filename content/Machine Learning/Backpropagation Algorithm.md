@@ -52,3 +52,19 @@ $$
 We calculate these derivatives for every training example in the batch and sum them together to retrieve the gradient for the SGD update.
 
 Backpropagation is extremely efficient; the most demanding computational step in the forward and backward pass is matrix multiplication (by $\Omega$ and $\Omega^{T}$, respectively) which only requires additions and multiplications. However, it is not memory efficient; the intermediate values in the forward pass must all be stored, which can limit the size of the model we can train.
+
+What is the purpose of the backpropagation algorithm?
+?
+In optimization algorithms like gradient descent and Adam, we need to find the gradient of the loss with respect to the parameters. Backpropagation is an efficient way of calculating $\frac{ \partial L }{ \partial \phi }$.
+<!--SR:!fsrs,2026-12-31T05:04:47.606Z,4,3.94605407,1,2,2,0,0,2026-12-27T05:04:47.606Z-->
++++
+
+Backpropagation intuition
+?
+- Work backward from the output to the input using the chain rule
+- Re-use forward pass activations and backward pass gradients to avoid redundant computation
+<!--SR:!fsrs,2026-12-29T05:04:38.471Z,2,2.3065,2.11121424,2,2,0,0,2026-12-27T05:04:38.471Z-->
++++
+
+Backpropagation can be inefficient in terms of {=memory=}, as we have to store {=all intermediate values in the forward pass=}.
+<!--SR:!fsrs,2027-01-04T02:14:41.120Z,8,8.2956,1,2,1,0,0,2026-12-27T02:14:41.120Z!fsrs,2026-12-31T05:04:20.213Z,4,3.94605407,1,2,2,0,0,2026-12-27T05:04:20.213Z-->

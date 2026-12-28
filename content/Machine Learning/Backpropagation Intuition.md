@@ -6,7 +6,7 @@ date: 2025-07-14
 aliases:
   - backpropagation intuition
 ---
-The derivatives of the loss tell us how the loss changes when we make a small change to the parameters. [[Model Optimization|Optimization algorithms]] exploit this information to manipulate the parameters so that the loss becomes smaller. The [[Backpropagation|backpropagation]] algorithm computes these parameters. We first make two observations to provide some intuition.
+The derivatives of the loss tell us how the loss changes when we make a small change to the parameters. [[Model Optimization|Optimization algorithms]] exploit this information to manipulate the parameters so that the loss becomes smaller. The [[Backpropagation|backpropagation]] algorithm computes these derivatives. We first make two observations to provide some intuition.
 
 **Observation 1:** Each weight (element of $\Omega_{k}$) multiplies the activation at a source hidden unit and adds the result to the destination hidden unit in the next layer. Thus, it follows that the effect of any small change to the weight is amplified or attenuated by the activation at the source hidden unit. Hence, we run the network for each data example in the batch and store the activations of all the hidden units. This is known as the *forward pass*. The stored activations will subsequently be used to compute the gradients.
 

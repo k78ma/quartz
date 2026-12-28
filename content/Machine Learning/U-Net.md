@@ -11,7 +11,7 @@ U-Net
 Encoder-decoder architecture for segmentation where we concatenate earlier representations with later ones.
 
 ![[U-Net-1782410177895.webp]]
-<!--SR:!fsrs,2026-12-23T06:55:48.973Z,51,50.52922621,6.84449296,2,8,1,0,2026-11-02T06:55:48.973Z-->
+<!--SR:!fsrs,2027-06-13T02:11:29.511Z,168,167.56706512,5.77529792,2,9,1,0,2026-12-27T02:11:29.511Z-->
 +++
 
 
@@ -26,6 +26,6 @@ The drawback of this architecture is that the low-resolution representation in t
 - Subsequent implementations use zero-padding, where no cropping is necessary.
 
 Why can U-Net be run on images of any size?::It's completely convolutional, with no FC layers.
-<!--SR:!fsrs,2026-12-10T04:29:56.033Z,125,124.69358716,2.09745544,2,4,0,0,2026-08-07T04:29:56.033Z-->
+<!--SR:!fsrs,2028-02-03T06:11:54.172Z,409,409.30908107,2.09058635,2,5,0,0,2026-12-21T06:11:54.172Z-->
 
 Note that we don't train with arbitrarily sized images. Batch training (especially with batchnorm) wouldn't be effective; if every image has different dimensions, they cannot be stacked into a single tensor without padding or resizing. Also, GPU memory uses varies with image size so consistent sizing is better for memory use.

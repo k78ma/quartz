@@ -10,7 +10,7 @@ In the conditional probabilistic perspective of ML, what does a model try to com
 <!--SR:!fsrs,2027-01-06T08:16:09.416Z,39,38.90515015,1,2,2,0,0,2026-11-28T08:16:09.416Z-->
 
 What does the loss function encourage in the conditional probability perspective of ML?::The [[Loss Function|loss]] encourages each training output $y_{i}$ to have a high probability under the distribution $Pr(y_{i}\, | \, x_{i})$, computed from the corresponding $x_{i}$.
-<!--SR:!fsrs,2026-12-08T07:42:37.628Z,14,14.21704924,4.01060897,2,3,0,0,2026-11-24T07:42:37.628Z-->
+<!--SR:!fsrs,2027-01-14T08:28:46.654Z,36,35.70966606,6.0091915,2,4,0,0,2026-12-09T08:28:46.654Z-->
 
 > [!example]- Conditional probability model examples
 > 
@@ -57,7 +57,7 @@ Treat each prediction as independent, such that the probability becomes a produc
 $$
 Pr(\mathbf{y}\, | \,\mathbf{f}[\mathbf{x}, \phi]) = \prod_{d} Pr(y_{d}\, | \,\mathbf{f}_{d}[\mathbf{x}, \phi])
 $$
-<!--SR:!fsrs,2026-12-20T06:51:12.020Z,12,11.6874828,1,2,2,0,0,2026-12-08T06:51:12.020Z-->
+<!--SR:!fsrs,2027-03-27T06:16:04.936Z,96,96.09448938,1,2,3,0,0,2026-12-21T06:16:04.936Z-->
 +++
 <!--SR:!fsrs,2026-12-07T00:52:45.814Z,0,2.3065,2.11810397,1,1,0,1,2026-12-07T00:42:45.814Z-->
 
@@ -79,4 +79,4 @@ To make two or more prediction types simultaneously, we similarly assume the err
 - Example: To predict wind direction and strength, we might choose the von Mises distribution (defined on circular domains) for the direction, and the exponential distribution (defined on positive real numbers) for the strength.
 
 For multi-output neural networks, the independence assumption implies that the joint likelihood of the predictions is the {=product=} of individual likelihoods. These terms will become {=additive=} when we compute the negative log-likelihood.
-<!--SR:!fsrs,2026-12-09T01:05:15.401Z,2,2.3065,2.11121424,2,2,0,0,2026-12-07T01:05:15.401Z!fsrs,2026-12-09T01:03:02.581Z,2,2.3065,2.11121424,2,2,0,0,2026-12-07T01:03:02.581Z-->
+<!--SR:!fsrs,2027-03-12T06:15:21.518Z,81,81.37073373,1,2,4,0,0,2026-12-21T06:15:21.518Z!fsrs,2026-12-28T08:29:02.701Z,19,18.53433169,1,2,3,0,0,2026-12-09T08:29:02.701Z-->

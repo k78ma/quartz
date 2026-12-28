@@ -53,7 +53,7 @@ Adding BatchNorm to residual networks reduces variance scaling from exponential 
 <!--SR:!fsrs,2027-06-06T05:16:22.924Z,282,281.8043453,1,2,5,0,0,2026-08-28T05:16:22.924Z-->
 
 Why does batch normalization allow us to use higher learning rate?::It makes the loss surface gradients smoother, reducing shattered gradients.
-<!--SR:!fsrs,2026-12-27T05:15:13.909Z,30,30.32636057,4.73876485,2,4,0,0,2026-11-27T05:15:13.909Z-->
+<!--SR:!fsrs,2027-05-14T05:26:14.907Z,138,138.01247466,2.96593361,2,5,0,0,2026-12-27T05:26:14.907Z-->
 
 How does batch normalization provide regularization?::Because the normalization depends on the batch statistics, we essentially [[Applying Noise During Training|applying noise during training]].
 <!--SR:!fsrs,2027-02-17T05:06:31.428Z,173,173.09630012,2.09058635,2,5,0,0,2026-08-28T05:06:31.428Z-->
@@ -67,7 +67,7 @@ Why is BatchNorm problematic for tasks that require strong independence assumpti
 <!--SR:!fsrs,2027-01-28T07:28:19.496Z,66,65.62422648,1,2,2,0,0,2026-11-23T07:28:19.496Z-->
 
 How does BatchNorm produce redundancy/inefficiency with respect to the number of weights?::BatchNorm makes the network invariant to rescaling the weights and biases that contribute to each activation. Thus, there will be a large family of weights and biases that produce the same effect. It also adds scaling and bias parameters $\gamma$ and $\delta$ at every hidden unit, making the model larger. Hence, it both creates redundancy in the weights and biases and adds extra parameters to compensate for that redundancy, which is obviously inefficient.
-<!--SR:!fsrs,2026-12-10T08:52:27.288Z,21,21.02452958,1,2,3,0,0,2026-11-19T08:52:27.288Z-->
+<!--SR:!fsrs,2027-04-12T06:20:48.980Z,112,111.73576001,1,2,4,0,0,2026-12-21T06:20:48.980Z-->
 
 
 

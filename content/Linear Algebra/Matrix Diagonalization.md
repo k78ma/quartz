@@ -8,7 +8,7 @@ aliases: matrix diagonalization
 Diagonalizable matrix
 ?
 A square matrix $A$ is called diagonalizable if there exists a diagonal matrix $D$ and an invertible matrix $P$ such that $A=PDP^{-1}$.
-<!--SR:!fsrs,2026-12-26T06:06:38.032Z,44,44.09694232,1,2,2,0,0,2026-11-12T06:06:38.032Z-->
+<!--SR:!fsrs,2027-10-07T02:15:00.543Z,284,284.33456966,1,2,3,0,0,2026-12-27T02:15:00.543Z-->
 +++
 
 What are the components of $P$ and $D$ in a diagonalized matrix $A=PDP^{-1}$?
@@ -57,5 +57,5 @@ $$
 A^{k}=P D^{k}P^{-1}
 $$
 Since $D$ is diagonal, $D^{k}$ is easy to obtain.
-<!--SR:!fsrs,2026-12-20T07:27:35.226Z,27,26.70418346,4.01060897,2,2,0,0,2026-11-23T07:27:35.226Z-->
+<!--SR:!fsrs,2027-03-18T06:19:15.155Z,87,86.87368678,4.00182673,2,3,0,0,2026-12-21T06:19:15.155Z-->
 +++

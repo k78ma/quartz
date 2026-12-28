@@ -33,7 +33,7 @@ What are decoder models used for?::Autoregressive token prediction from previous
 <!--SR:!fsrs,2027-02-08T06:41:25.603Z,123,123.3518639,4.74371562,2,4,0,0,2026-10-08T06:41:25.603Z-->
 
 What are encoder-decoder models used for?:: Used in sequence-to-sequence tasks, where one text string is converted into another (e.g., [[Encoder-Decoder Model|machine translation]]).
-<!--SR:!fsrs,2026-12-25T08:50:02.302Z,36,35.93233085,1,2,3,0,0,2026-11-19T08:50:02.302Z-->
+<!--SR:!fsrs,2027-08-28T02:10:38.578Z,244,243.66674456,1,2,4,0,0,2026-12-27T02:10:38.578Z-->
 
 
 

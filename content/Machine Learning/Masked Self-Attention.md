@@ -47,8 +47,12 @@ Masked attention also makes inference/generation more efficient with [[KV Cache]
 ![[GPT-3-1782791891541.webp]]
 
 
-Masked self-attention::Restrict each token to interacting only with current and previous tokens by setting attention scores (dot products) to $-\infty$ before the softmax.
-<!--SR:!fsrs,2026-12-20T03:51:41.896Z,128,128.44813239,2.09745544,2,4,0,0,2026-08-14T03:51:41.896Z-->
+Masked self-attention
+?
+Restrict each token to interacting only with current and previous tokens by setting attention scores (dot products) to $-\infty$ before the softmax.
+
+![[Masked Self-Attention-1797833687058.webp|476]]
+<!--SR:!fsrs,2027-10-11T06:13:25.915Z,294,293.95658785,4.73915103,2,5,0,0,2026-12-21T06:13:25.915Z-->
 
 Why do we use masked self-attention for autoregressive tasks?
 ?

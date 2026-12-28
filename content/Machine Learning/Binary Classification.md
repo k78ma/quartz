@@ -25,17 +25,17 @@ Pr(y|\lambda)= \begin{cases}
 \end{cases} \quad \longrightarrow \quad Pr(y|\lambda)=(1-\lambda)^{1-y} \cdot \lambda^{y}
 $$
 - Thus we define the model to predict $\lambda$
-- We the sigmoid function to constraint the network output between 0 and 1. 
+- We the sigmoid function to constraint the network output between 0 and 1.
 - The likelihood then becomes $Pr(y|\mathbf{x})=(1-\text{sig}[f[\mathbf{x}, \phi]])^{1-y} \cdot \text{sig}[f[\mathbf{x}, \phi]]^{y}$.
 - Binary cross entropy loss is then just the negative log-likelihood of the above.
-<!--SR:!fsrs,2026-12-12T05:56:10.412Z,11,10.96433194,2.11121424,2,2,0,0,2026-12-01T05:56:10.412Z-->
+<!--SR:!fsrs,2027-02-22T06:13:08.035Z,63,63.4677899,2.1043314,2,3,0,0,2026-12-21T06:13:08.035Z-->
 +++
 
 What kind of distribution do we try to predict for binary classification?::Bernoulli distribution.
-<!--SR:!fsrs,2026-12-20T05:56:22.838Z,19,18.52175344,1,2,2,0,0,2026-12-01T05:56:22.838Z-->
+<!--SR:!fsrs,2027-05-10T06:14:57.356Z,140,139.86656677,1,2,3,0,0,2026-12-21T06:14:57.356Z-->
 
 Why do we use the sigmoid for the final output in binary classification?::The sigmoid maps the output to $[0,1]$, so that it can appropriately represent a probability for the Bernoulli distribution.
-<!--SR:!fsrs,2026-12-12T05:56:19.270Z,11,10.96433194,2.11121424,2,2,0,0,2026-12-01T05:56:19.270Z-->
+<!--SR:!fsrs,2027-02-22T06:12:28.194Z,63,63.4677899,2.1043314,2,3,0,0,2026-12-21T06:12:28.194Z-->
 
 We can follow the [[Loss Function Recipe|loss function recipe]] to construct the loss function. First, we choose a probability distribution over the output space $y\in \{ 0,1 \}$. A suitable choice is the [[Bernoulli Distribution]], which is defined on the domain $\{ 0,1 \}$. This has a single parameter $\lambda \in [0,1]$ that represents the probability that $y=1$:
 $$
@@ -76,8 +76,8 @@ $$
 \text{BCELoss} &= \sum_{i=1}^{N} -t^{(i)}\log y^{(i)}-(1-t^{(i)})\log(1-y^{(i)}) \\[2ex]
 \end{align*}
 $$
-where $y^{(i)}=\text{sig}[f[x_{i}, \phi]]$ is the predicted probability and $t^{(i)}\in \{ 0,1 \}$ is the ground truth. This is derived from the maximizing the likelihood of a Bernoulli distribution.
-<!--SR:!fsrs,2026-12-20T07:41:19.014Z,26,26.45324266,9.41872918,2,13,2,0,2026-11-24T07:41:19.014Z-->
+where $y^{(i)}=\text{sig}[f[x_{i}, \phi]]$ is the predicted probability and $t^{(i)}\in \{ 0,1 \}$ is the ground truth.
+<!--SR:!fsrs,2027-02-10T06:18:12.435Z,51,51.27020683,9.20972393,2,14,2,0,2026-12-21T06:18:12.435Z-->
 +++
 
 The transformed model output $\text{sig}[f[\mathbf{x}, \phi]]$ predicts the parameter $\lambda$ of the Bernoulli distribution. This represents the probability that $y=1$, and it follows that $1-\lambda$ represents the probability that $y=0$. When we perform inference, we may want a point estimate of $y$, so we set $y=1$ if $\lambda>0.5$ and $y=0$ otherwise.

@@ -23,8 +23,15 @@ Imagine that we initialize all the biases to zero and elements of $\mathbf{\Omeg
 1. If the variance $\sigma^{2}$ is very small, then each element of $\beta_{k}+\mathbf{\Omega}_{k}\mathbf{h}_{k}$ will be a weighted sum of $\mathbf{h}_{k}$ where the weights are very small; the result will likely have a smaller magnitude than the input. In addition, ReLU clips values less than zero, so the range of $\mathbf{h}_{k}$ will be half that of $\mathbf{f}_{k-1}$. Consequently, the magnitudes of the pre-activations at the hidden layers will get smaller and smaller as we progress throughout the network.
 2. If the variance $\sigma^{2}$ is very large, then each element of $\beta_{k}+\mathbf{\Omega}_{k}\mathbf{h}_{k}$ will be a weighted sum of $\mathbf{h}_{k}$ where the weights are very large; the result is likely to have much larger magnitude than the input. ReLU function halves the range of the inputs, but if $\sigma^{2}$ is large enough, the magnitudes of the pre-activations will still get larger as we progress through the network. 
 
-In these two situations, the values at the pre-activations can become so small or so large that they cannot be represented with finite precision floating point arithmetic. Even if the forward pass is tractable, the same logic applies to the backward pass. Each [[Backpropagation Algorithm|gradient update]] consists of multiplying by $\mathbf{\Omega}^{T}$. If the values of $\Omega$ are not initialized sensibly, then the gradient magnitudes may decrease or increase uncontrollably during the backward pass. These cases are known as the [[Vanishing and Exploding Gradient Problem|vanishing/exploding gradient]] gradient problem, respectively. In the former case, updates to the model become vanishingly small. In the latter case, they become unstable.
+In these two situations, the values at the pre-activations can become so small or so large that they cannot be represented with finite precision floating point arithmetic. Even if the forward pass is tractable, the same logic applies to the backward pass. Each [[Backpropagation Algorithm|gradient update]] consists of multiplying by $\mathbf{\Omega}^{T}$. If the values of $\Omega$ are not initialized sensibly, then the gradient magnitudes may decrease or increase uncontrollably during the backward pass. These cases are known as the [[Vanishing and Exploding Gradient Problem|vanishing/exploding gradient]] problem, respectively. In the former case, updates to the model become vanishingly small. In the latter case, they become unstable.
 
+Purpose of He initialization
+?
+Prevent parameters from being too large or too small, which would cause forward pass forward, or exploding/vanishing gradient problem.
+
+![[Parameter Initialization-1798349555695.webp|538x475]]
+<!--SR:!fsrs,2026-12-27T05:57:09.571Z,0,2.3065,2.11810397,1,1,0,1,2026-12-27T05:47:09.571Z-->
++++
 ## Initialization for Forward Pass
 Consider the computation between pre-activations $\mathbf{f}$ and $\mathbf{f}'$ with dimensions $D_{h}$ and $D_{h'}$, respectively:
 $$
@@ -48,7 +55,7 @@ $$
 \mathbb{E}[f_{i}']  & = \mathbb{E}\left[ \beta_{i}+\sum_{j=1}^{D_{h}} \Omega_{ij}h_{j} \right] \\[2ex] 
      & = \mathbb{E}[\beta_{i}]+\sum_{j=1}^{D_{h}}\mathbb{E}[\Omega_{ij}h_{j}] \\[2ex] 
      & = \mathbb{E }[\beta_{i}]+\sum_{j=1}^{D_{h} }\mathbb{E}[\Omega_{ij}]\mathbb{E}[h_{j}] \\[2ex] 
-     & = 0 + \sum_{j=1}^{D_{h}}0\cdot \mathbb{E}[j_{j}] \\[2ex]
+     & = 0 + \sum_{j=1}^{D_{h}}0\cdot \mathbb{E}[h_{j}] \\[2ex]
      & =0
 \end{align}
 $$
@@ -77,12 +84,26 @@ $$
 $$
 where $D_{h}$ is the dimension of the original layer to which the weights were applied. This is known as **He initialization**.
 
+He initialization derivation idea
+?
+Finding an expression for the expected value the variance of pre-activations at a given layer, and solve for appropriate variance such that expected variance is zero.
+<!--SR:!fsrs,2026-12-27T05:57:03.195Z,0,2.3065,2.11810397,1,1,0,1,2026-12-27T05:47:03.195Z-->
++++
+
+He initialization equations
+?
+- Forward pass: parameters should be initialized at $\sigma_{\Omega}^{2}=\frac{2}{D_{h}}$, where $D_{h}$ is the dimension of the layer to which the weights were applied.
+- Backward pass: parameters should be initialized at $\sigma^{2}_{\Omega} = \frac{2}{D_{h}'}$, where $D_{h'}$ is the dimension of the layer that the weights feed into.
+- If the weight matrix $\Omega$ is not square (adjacent layers have different dimensions), we use the mean of $D_{h}$ and $D_{h'}$, so that $\sigma_{\Omega}^{2}=\frac{4}{D_{h}+D_{h}'}$.
+<!--SR:!fsrs,2026-12-27T05:57:19.078Z,0,2.3065,2.11810397,1,1,0,1,2026-12-27T05:47:19.078Z-->
++++
+
 ## Initialization for backward pass
 A similar argument establishes how the variance of the gradients $\partial \ell / \partial f_{k}$ changes during the backward pass. During the [[Backpropagation Algorithm|backward pass]], we multiply by the transpose $\mathbf{\Omega}^{T}$ of the weight matrix, so the equivalent expression becomes:
 $$
 \sigma^{2}_{\Omega} = \frac{2}{D_{h}'}
 $$
-where $D_{h}'$ is the dimension of the layer that the weights feed into.
+where $D_{h}'$ is the dimension of the layer that the weights feed into. 
 
 ## Initialization for both forward & backward
 If the weight matrix $\mathbf{\Omega}$ is not square (there are different numbers of hidden units in the two adjacent layers, so $D_{h}$ and $D_{h}'$ differ), then it is not possible to choose the variance to satisfy both $\sigma_{\Omega}^{2}=\frac{2}{D_{h}}$ and $\sigma^{2}_{\Omega} = \frac{2}{D_{h}'}$ simultaneously.

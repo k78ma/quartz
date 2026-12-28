@@ -31,10 +31,10 @@ Batches are usually drawn from the dataset without replacement. The algorithm wo
 - A batch may be as small as a single example or as large as the entire dataset. The latter is called full-batch gradient descent and is identical to vanilla (non-stochastic) gradient descent.
 
 Stochastic gradient descent::Gradient descent, but we compute the gradient and update the parameters with sampled **batches** of data instead of entire dataset.
-<!--SR:!fsrs,2026-12-08T07:18:34.553Z,0,2.3065,2.11810397,1,1,0,1,2026-12-08T07:08:34.553Z-->
+<!--SR:!fsrs,2027-03-04T06:21:58.407Z,73,73.02264192,1,2,3,0,0,2026-12-21T06:21:58.407Z-->
 
 Main benefit of SGD over regular gradient descent::It can escape local minima.
-<!--SR:!fsrs,2026-12-16T07:08:00.628Z,8,8.2956,1,2,1,0,0,2026-12-08T07:08:00.628Z-->
+<!--SR:!fsrs,2027-03-19T06:20:30.173Z,88,88.04001882,1,2,2,0,0,2026-12-21T06:20:30.173Z-->
 
 ## Variable Loss Function View
 An alternative interpretation of SGD is that it computes the gradient of a different loss function at each iteration; the loss function depends on both the model and the training data and hence will differ for each randomly selected batch. In this view, SGD performs deterministic gradient descent on a constantly changing loss function. Despite this variability, the expected loss and expected gradients at any point remain the same as for gradient descent.

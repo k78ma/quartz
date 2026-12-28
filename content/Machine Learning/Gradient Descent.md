@@ -32,7 +32,7 @@ Gradient descent update rule: $\phi \leftarrow \,\,?$
 $$
 \phi \longleftarrow \phi - \alpha \cdot  \frac{ \partial L }{ \partial \phi }
 $$
-<!--SR:!fsrs,2026-12-12T07:07:54.860Z,4,3.94605407,1,2,2,0,0,2026-12-08T07:07:54.860Z-->
+<!--SR:!fsrs,2027-03-01T06:22:25.367Z,70,69.70721764,1,2,3,0,0,2026-12-21T06:22:25.367Z-->
 +++
 
 The first step computes the gradient of the loss function at the loss function. This determines the *uphill* direction of the loss function. The second step moves a small distance *downhill* (note the negative sign). The parameter $\alpha$ may be fixed (in which case it is called a *learning rate*), or we perform a [[Line Search|line search]] where we try several values of $\alpha$ to find the one that most decreases the loss.

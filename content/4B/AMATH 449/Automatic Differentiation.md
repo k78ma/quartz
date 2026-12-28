@@ -104,3 +104,5 @@ class Op:
 - $\frac{ \partial \text{Op} }{ \partial x }$ is the derivative of the operation with respect to $x$
 
 Thus, the chain rule is applied recursively. At each node, the gradient is propagated backward through the graph.
+
+In automatic differentiation, a complex neural network is expressed as a series of elementary operations and intermediate variables in a computational graph.

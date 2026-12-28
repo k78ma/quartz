@@ -8,17 +8,29 @@ aliases:
   - Adam
   - normalized gradients
 ---
-A big weakness of gradient descent with a fixed step size is that it makes large adjustments to parameters associated with large gradients (where perhaps we should be more cautious) and small adjustments to parameters associated with small gradients (where perhaps we should explore further). When the gradient of the loss surface is much steeper in one direction than another, it's difficult to choose a learning rate that makes good progress in both directions and is stable.
+What weakness of gradient descent with fixed step size motivates normalized gradients and Adam?
+?
+GD with fixed step size makes large adjustments to parameters associated with large gradients (where perhaps we should be more cautious) and small adjustments to parameters associated with small gradients (where perhaps we should explore further).
+
+Thus, when the gradient of the loss surface is much steeper in one direction than another, it's difficult to choose a learning rate that makes good progress in both directions and is stable.
 
 ![[Adam-20250713160759393.png]]
+<!--SR:!fsrs,2027-01-14T02:19:41.054Z,18,18.18015363,2.1043314,2,3,0,0,2026-12-27T02:19:41.054Z-->
++++
 
 ## Normalized gradients
 A straightforward approach is to normalize the gradients so that we move a fixed distance (governed by the learning rate) in each direction. 
 
-To do this, we first measure the gradient $\mathbf{m}_{t+1}$ and the pointwise squared gradient $\mathbf{v}_{t+1}$:
+Normalized gradient updates
+?
+Normalized gradient updates move a fixed distance in each direction.
+
+![[Adaptive moment estimation-1797920550246.webp|247]]
+
+We first measure the gradient $\mathbf{m}_{t+1}$ and the pointwise squared gradient $\mathbf{v}_{t+1}$:
 $$
 \begin{align}
-\mathbf{m}_{t+1} \quad \longleftarrow \quad \frac{ \partial L[\phi_{t}] }{ \partial \phi }  \\[2ex] 
+\mathbf{m}_{t+1} \quad \longleftarrow \quad \frac{ \partial L[\phi_{t}] }{ \partial \phi }  \\[2ex]
 \mathbf{v}_{t+1} \quad \longleftarrow \quad \left( \frac{ \partial L[\phi_{t}] }{ \partial \phi }  \right)^{2}
 \end{align}
 $$
@@ -31,35 +43,70 @@ where:
 - $\alpha$ is the learning rate
 - $\epsilon$ is a small constant that prevents division by zero
 
-Essentially: the term $\mathbf{v}_{t+1}$ is the squared gradient, and its positive root is used to normalize the gradient itself, so all that remains is the sign in each coordinate direction. The result is that the algorithm moves a fixed distance $\alpha$ along each coordinate, where the direction is determined by whichever way is downhill.
+Essentially: the term $\mathbf{v}_{t+1}$ is the squared gradient, and its positive root is used to normalize the gradient itself, so all that remains is the sign in each coordinate direction. The result is that the algorithm moves a fixed distance $\alpha$ along each coordinate, where the direction is determined by whichever way is downhill:
+$$
+\phi_{t+1} \quad \longleftarrow \quad \phi_{t} - \alpha \cdot  \text{sign}\left( \frac{ \partial L }{ \partial \phi }  \right)
+$$
+<!--SR:!fsrs,2027-01-14T02:17:36.809Z,18,18.18015363,2.1043314,2,3,0,0,2026-12-27T02:17:36.809Z-->
++++
 
 This simple adjustment makes good progress in both directions but will not converge until it happens to land exactly at the minimum, instead, it will bounce around the minimum.
 
 ## Adam
-Adaptive moment estimation, or Adam, takes the idea of normalized gradients and adds [[Momentum (ML)|momentum]] to both the estimate of the gradient and the squared gradient:
+
+Adam intuition
+?
+Adaptive moment estimation, or Adam, takes the idea of normalized gradients and adds [[Momentum (ML)|momentum]] to both the estimate of the gradient and the squared gradient.
+
+Basically, this gives each parameter its own adaptive step-size (instead of a completely global learning rate), combined with the momentum estimate for step direction.
+<!--SR:!fsrs,2027-01-12T02:19:04.087Z,16,15.9366778,4.01060897,2,3,0,0,2026-12-27T02:19:04.087Z-->
++++
+
+Adam equations
+?
+Gradient and squared gradient, with momentum:
 $$
 \begin{align}
-\mathbf{m}_{t+1} \quad  & \longleftarrow \quad \beta\cdot \mathbf{m}_{t} + (1-\beta) \frac{ \partial L[\phi_{t}] }{ \partial \phi } \\[2ex] 
+\mathbf{m}_{t+1} \quad  & \longleftarrow \quad \beta\cdot \mathbf{m}_{t} + (1-\beta) \frac{ \partial L[\phi_{t}] }{ \partial \phi } \\[2ex]
 \mathbf{v}_{t+1} \quad  & \longleftarrow \quad \gamma \cdot  \mathbf{v}_{t} + (1-\gamma)\left( \frac{ \partial L[\phi_{t}] }{ \partial \phi }  \right)^{2}
 \end{align}
 $$
-where $\beta$ and $\gamma$ are the momentum coefficients for the two statistics.
+- $\beta$ and $\gamma$ are the momentum coefficients for the two statistics.
 
-**Initialization bias correction:** Using momentum is equivalent to taking weighted average over the history of each of these statistics. At the start of the procedure, all the previous measurements are effectively zero as we start with $\mathbf{m}_{0} =0, \mathbf{v}_{0} = 0$, resulting in unrealistically small estimates. Consequently, we modify these statistics using the rule:
+Initialization bias correction:
 $$
 \begin{align}
-\tilde{\mathbf{m}}_{t+1} \quad \longleftarrow \quad \frac{\mathbf{m_{t+1}}}{1-\beta^{t+1}} \\[2ex] 
+\tilde{\mathbf{m}}_{t+1} \quad \longleftarrow \quad \frac{\mathbf{m_{t+1}}}{1-\beta^{t+1}} \\[2ex]
+\tilde{\mathbf{v}}_{t+1} \quad \longleftarrow \quad \frac{\mathbf{v}_{t+1}}{1-\gamma^{t+1}}
+\end{align}
+$$
+Parameter update with modified terms:
+$$
+\phi_{t+1} \quad \longleftarrow \quad \phi_{t} - \alpha \cdot  \frac{\tilde{m}_{t+1}}{\sqrt{ \tilde{\mathbf{v}}_{t+1} } + \epsilon}
+$$
+<!--SR:!fsrs,2027-01-08T02:16:40.610Z,12,11.85291529,4.74828477,2,3,0,0,2026-12-27T02:16:40.610Z-->
++++
+
+Initialization bias correction for Adam
+?
+Using momentum is equivalent to taking weighted average over the history of each of these statistics. At the start of the procedure, all the previous measurements are effectively zero as we start with $\mathbf{m}_{0} =0, \mathbf{v}_{0} = 0$, resulting in unrealistically small estimates. Consequently, we modify these statistics using the rule:
+$$
+\begin{align}
+\tilde{\mathbf{m}}_{t+1} \quad \longleftarrow \quad \frac{\mathbf{m_{t+1}}}{1-\beta^{t+1}} \\[2ex]
 \tilde{\mathbf{v}}_{t+1} \quad \longleftarrow \quad \frac{\mathbf{v}_{t+1}}{1-\gamma^{t+1}}
 \end{align}
 $$
 Since $\beta$ and $\gamma$ are in the range $[0,1)$, the terms with exponents $t+1$ become smaller with each time step, the denominators become closer to one, and this modification has a diminishing effect.
-- Imagine trying to compute an average from just a few data points – we’d expect some bias just because we don’t have enough samples yet. This bias correction acts like a “smart guess” of what the average would have been with a longer history.
+<!--SR:!fsrs,2027-01-14T02:18:04.294Z,18,18.18015363,2.1043314,2,3,0,0,2026-12-27T02:18:04.294Z-->
++++
 
-Finally, we update the parameters as before, but with modified terms:
-$$
-\phi_{t+1} \quad \longleftarrow \quad \phi_{t} - \alpha \cdot  \frac{\tilde{m}_{t+1}}{\sqrt{ \tilde{\mathbf{v}}_{t+1} } + \epsilon}
-$$
-The result is an algorithm that can converge to the overall minimum and makes good  progress in every direction in the parameter space. 
+Adam has the advantage of being {=less sensitive=} to the initial learning rate, so it doesn't need complex learning rate schedules.
+<!--SR:!fsrs,2026-12-30T06:39:45.474Z,8,8.2956,1,2,1,0,0,2026-12-22T06:39:45.474Z-->
++++
+
+The gradient magnitudes of neural network parameters can depend on their {=depth=} in the network; Adam helps compensate for this tendency and balances out changes across the different layers.
+<!--SR:!fsrs,2027-01-28T02:19:47.271Z,32,32.01322223,1,2,2,0,0,2026-12-27T02:19:47.271Z-->
++++
 
 Note that Adam is usually used in a stochastic setting where the gradients and their squares are computed from mini-batches:
 $$
@@ -70,7 +117,6 @@ $$
 $$
 so the trajectory is noisy in practice.
 
-The gradient of neural network parameters can depend on their depth in the network; Adam helps compensate for this tendency and balances out changes across the different layers. In practice, Adam also has the advantage of being less sensitive to the initial learning rate because it avoids situations like those in figure 6.9 a-b (above), so it doesn't need complex learning rate schedules.
 
 ## Notes
 Adam has become the default method for managing step sizes in neural networks. It combines the ideas of [[Momentum (ML)]] and [[Adadelta|adagrad/adadelta]].

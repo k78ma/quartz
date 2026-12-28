@@ -21,7 +21,7 @@ In multi-head self-attention, we concatenate the outputs of each head. Along wha
 Along the **feature** dimension. If each head has dimensions $\frac{D}{ H}\times N$, we would concatenate to get $D \times N$.
 
 ![[Multi-Head Self-Attention-1795756038557.webp|301]]
-<!--SR:!fsrs,2026-12-22T23:19:57.830Z,21,21.02452958,1,2,3,0,0,2026-12-01T23:19:57.830Z-->
+<!--SR:!fsrs,2027-04-06T02:12:57.342Z,100,100.10124185,1,2,4,0,0,2026-12-27T02:12:57.342Z-->
 +++
 
 Multiple [[Dot-Product Self-Attention|self-attention]] mechanisms are usually applied in parallel. Now, $H$ different sets of values, keys, and queries are computed:

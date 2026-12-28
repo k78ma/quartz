@@ -8,7 +8,7 @@ aliases:
   - kernel
 ---
 The null space of a matrix $A$::The set of all solutions for $A\mathbf{x}=0$.
-<!--SR:!fsrs,2026-12-18T06:46:21.752Z,71,70.63155138,1,2,2,0,0,2026-10-08T06:46:21.752Z-->
+<!--SR:!fsrs,2027-01-08T02:15:09.254Z,12,12.46900994,7.00340413,2,5,1,0,2026-12-27T02:15:09.254Z-->
 
 > [!definition] Null space
 > For $T \in \mathcal{L}(V,W)$, the null space of $T$, denoted by null $T$, is the subset of $V$ consisting of those vectors that $T$ maps to $0$:

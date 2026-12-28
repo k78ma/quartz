@@ -47,7 +47,7 @@ In self-attention, we produce embeddings that have shape $N\times D$. What is $N
 ?
 - $N$ is sequence length (number of tokens)
 - $D$ is the embedding/feature dimension
-<!--SR:!fsrs,2026-12-09T08:28:53.874Z,7,7.31530068,2.11121424,2,2,0,0,2026-12-02T08:28:53.874Z-->
+<!--SR:!fsrs,2027-01-10T08:29:49.734Z,32,31.67922703,2.1043314,2,3,0,0,2026-12-09T08:29:49.734Z-->
 +++
 
 How does the number of attention weights depend on the sequence length $N$?::Quadratically. Each of the $N$ query vectors attends to all $N$ key vectors, producing an $N \times N$ attention matrix.

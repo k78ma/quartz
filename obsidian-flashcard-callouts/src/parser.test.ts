@@ -22,6 +22,66 @@ test("multiline cards retain lists, display math, and code in the answer", () =>
   assert.equal(parseFlashcards(source.replace("\n?\n", "\n??\n"))[0].kind, "reversed")
 })
 
+test("a list-ending multiline card stays separate from the following cloze, with or without its own terminator", () => {
+  const answer =
+    "- Adam can converge to the overall minimum.\n- Adam balances changes across layers."
+  const multiline = `Benefits of Adam\n?\n${answer}\n+++`
+  const cloze = "Adam is {=less sensitive=} to the initial learning rate."
+  for (const ending of ["", "\n+++"]) {
+    const source = `${multiline}\n\n${cloze}${ending}`
+    const cards = parseFlashcards(source)
+    assert.equal(cards.length, 2)
+    assert.equal(cards[0].kind, "basic")
+    assert.equal(cards[0].prompt, "Benefits of Adam")
+    assert.equal(cards[0].answer, answer)
+    assert.equal(source.slice(cards[0].from, cards[0].to), multiline)
+    assert.equal(cards[1].kind, "cloze")
+    assert.equal(cards[1].prompt, "Adam is ==less sensitive== to the initial learning rate.")
+    assert.equal(source.slice(cards[1].from, cards[1].to), cloze + ending)
+    assert.ok(cards[1].from > cards[0].to)
+  }
+})
+
+test("standalone terminators work after list and quote answers with different line endings", () => {
+  for (const answer of ["- First\n- Last", "1. First\n2. Last", "> Quoted answer"]) {
+    for (const separator of ["?", "??"]) {
+      for (const newline of ["\n", "\r\n"]) {
+        const source = `Question\n${separator}\n${answer}\n+++\n\nNext::Answer`.replaceAll(
+          "\n",
+          newline,
+        )
+        const cards = parseFlashcards(source)
+        assert.equal(cards.length, 2)
+        assert.equal(cards[0].kind, separator === "??" ? "reversed" : "basic")
+        assert.equal(cards[0].answer, answer.replaceAll("\n", newline))
+        assert.equal(source.slice(cards[0].to).replaceAll("\r", ""), "\n\nNext::Answer")
+        assert.ok(cards[1].from > cards[0].to)
+      }
+    }
+  }
+})
+
+test("literal terminators inside Markdown constructs do not end the card", () => {
+  const literals = [
+    "```text\n+++\n```",
+    "    +++",
+    "$$\n+++\n$$",
+    "`code\n+++\nspan`",
+    "> +++",
+    "<div>\n+++\n</div>",
+    "[label\n+++\n](https://example.com)",
+    "\\+++",
+  ]
+  for (const literal of literals) {
+    const answer = `Answer text.\n\n${literal}\n\n- Last answer item`
+    const source = `Question\n?\n${answer}\n+++\n\nNext::Answer`
+    const cards = parseFlashcards(source)
+    assert.equal(cards.length, 2, literal)
+    assert.equal(cards[0].answer, answer, literal)
+    assert.equal(cards[1].prompt, "Next", literal)
+  }
+})
+
 test("clozes remove grouping and hint metadata and retain formatted answers", () => {
   const [card] = parseFlashcards("A {=1;;**bold**;;hint=} and {=$x$=}.")
   assert.equal(card.prompt, "A ==**bold**== and ==$x$==.")
